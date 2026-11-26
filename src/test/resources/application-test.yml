@@ -1,6 +1,6 @@
 spring:
-  profiles:
-    active: native,test
+  main:
+    allow-bean-definition-overriding: true
   cloud:
     config:
       server:

@@ -5,7 +5,7 @@ import org.springframework.boot.actuate.health.HealthIndicator;
 import org.springframework.cloud.config.server.environment.EnvironmentRepository;
 import org.springframework.stereotype.Component;
 
-@Component
+@Component("communityConfigServerHealthIndicator")
 public class ConfigServerHealthIndicator implements HealthIndicator {
 
     private final EnvironmentRepository environmentRepository;
