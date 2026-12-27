@@ -17,7 +17,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                 .requestMatchers("/actuator/info").permitAll()
-                .requestMatchers("/actuator/prometheus").permitAll()
+                .requestMatchers("/actuator/prometheus").authenticated()
                 .requestMatchers("/encrypt/**", "/decrypt/**").authenticated()
                 .anyRequest().authenticated()
             )
