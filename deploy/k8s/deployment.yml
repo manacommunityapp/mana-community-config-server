@@ -34,6 +34,12 @@ spec:
         fsGroup: 1000
       containers:
         - name: config-service
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
           image: manacommunity/config-service:latest
           imagePullPolicy: Always
           ports:
@@ -86,10 +92,14 @@ spec:
               mountPath: /var/config-repo
             - name: logs-volume
               mountPath: /app/logs
+            - name: tmp
+              mountPath: /tmp
       volumes:
         - name: config-repo-volume
           emptyDir: {}
         - name: logs-volume
+          emptyDir: {}
+        - name: tmp
           emptyDir: {}
       affinity:
         podAntiAffinity:

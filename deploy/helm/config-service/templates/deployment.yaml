@@ -83,10 +83,14 @@ spec:
               mountPath: {{ .Values.config.repo.basedir }}
             - name: logs-volume
               mountPath: /app/logs
+            - name: tmp
+              mountPath: /tmp
       volumes:
         - name: config-repo-volume
           emptyDir: {}
         - name: logs-volume
+          emptyDir: {}
+        - name: tmp
           emptyDir: {}
       {{- with .Values.nodeSelector }}
       nodeSelector:
